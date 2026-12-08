@@ -16,8 +16,7 @@ public class SecurityConfiguration {
   public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
     return http.authorizeHttpRequests((request) -> request
       .anyRequest()
-      .authenticated()
-    )
+      .authenticated())
     .oauth2Login(Customizer.withDefaults())
     .build();
   }

@@ -10,16 +10,13 @@ public class ListSlicer {
   private final Range range;
 
   public <T> List<T> slice(List<T> list) {
-    final var start = range.getStart()
-      .orElse(0); 
-    final var end = range.getEnd()
-      .map((value) -> value + 1)
-      .orElse(list.size());
-    try {
-      return list.subList(start, end);
-    } catch (Exception _) {
-      return List.of();
-    }
+    final var start = normalize(range.getStart().orElse(0), list); 
+    final var end = normalize(range.getEnd().orElse(list.size() - 1) + 1, list);
+    return list.subList(start, end);
+  }
+
+  private <T> Integer normalize(Integer value, List<T> list) {
+    return Math.min(Math.max(0, value), list.size());
   }
 
   public static <T> List<T> sliceFromRange(Range range, List<T> list) {
