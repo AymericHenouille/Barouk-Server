@@ -1,16 +1,16 @@
-package fr.henouille.Barouk.speech;
+package fr.henouille.barouk.speech;
 
 import java.util.List;
 
 import lombok.Builder;
 import lombok.Data;
-import lombok.RequiredArgsConstructor;
 
-@Data
-@RequiredArgsConstructor 
+import fr.henouille.barouk.speakers.Speaker;
+
+@Data 
 @Builder 
 public class Speech {
-  private final String id;
-  private final String title;
-  private final List<String> speakers;
+  private String id;
+  private String title;
+  private List<Speaker> speakers;
 }

@@ -1,4 +1,4 @@
-package fr.henouille.Barouk.speakers;
+package fr.henouille.barouk.speakers;
 
 import java.util.Arrays;
 import java.util.List;
@@ -65,10 +65,7 @@ public class SpeakerName {
   }
 
   private static String capitalize(String value) {
-    if (value == null || value.isBlank()) {
-      return "";
-    }
-
+    if (value == null || value.isBlank()) return "";
     return CAPITALIZE_PATTERN
       .matcher(value.strip().toLowerCase(Locale.ROOT))
       .replaceAll(match ->
@@ -84,10 +81,7 @@ public class SpeakerName {
   }
 
   public static List<SpeakerName> fromString(String names) {
-    if (names == null || names.isBlank()) {
-      return List.of();
-    }
-
+    if (names == null || names.isBlank()) return List.of();
     return FULL_NAME_PATTERN
       .matcher(normalize(names))
       .results()

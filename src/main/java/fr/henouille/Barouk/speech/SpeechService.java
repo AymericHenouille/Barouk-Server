@@ -1,33 +1,37 @@
-package fr.henouille.Barouk.speech;
+package fr.henouille.barouk.speech;
 
+import java.io.IOException;
+import java.security.GeneralSecurityException;
 import java.util.List;
 import java.util.Optional;
 import java.util.stream.Collectors;
 
+import lombok.RequiredArgsConstructor;
+
 import org.springframework.stereotype.Service;
 
-import fr.henouille.Barouk.sheets.GoogleSheetSpeecheService;
-import lombok.RequiredArgsConstructor;
+import fr.henouille.barouk.speakers.SpeakerService;
+
 
 @Service 
 @RequiredArgsConstructor 
 public class SpeechService {
 
-  private final GoogleSheetSpeecheService googleSheetSpeecheService;
-  private final SpeechMapper mapper;
+  private final SpeechSheetsRepository speechSheetsRepository;
+  private final SpeakerService speakerService;
+  private final SpeechFactory speechFactory;
 
-  public List<Speech> getAllSpeeches(String accessToken) {
-    return googleSheetSpeecheService.getSpeechesValues(accessToken)
-      .stream()
-      .map(mapper::mapSpeech)
+  public List<Speech> getAllSpeeches(String accessToken) throws GeneralSecurityException, IOException {
+    final var speakers = speakerService.findAllSpeakers(accessToken);
+    return speechSheetsRepository.findAll(accessToken).stream()
+      .map((speech) -> speechFactory.createFromSpeechSheets(speech, speakers))
       .collect(Collectors.toList());
   }
 
-  public Optional<Speech> getSpeechById(String accessToken, String speechId) {
-    return getAllSpeeches(accessToken)
-      .stream()
-      .filter((speech) -> speech.getId().equals(speechId))
-      .findFirst();
+  public Optional<Speech> getSpeechById(String accessToken, String speechId) throws GeneralSecurityException, IOException {
+    final var speakers = speakerService.findAllSpeakers(accessToken);
+    return speechSheetsRepository.findById(accessToken, speechId)
+      .map((speech) -> speechFactory.createFromSpeechSheets(speech, speakers));
   }
 
 }

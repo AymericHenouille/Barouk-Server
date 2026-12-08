@@ -1,4 +1,4 @@
-package fr.henouille.Barouk.configuration;
+package fr.henouille.barouk.configuration;
 
 import org.springframework.boot.context.properties.ConfigurationProperties;
 import org.springframework.context.annotation.Configuration;
@@ -7,7 +7,7 @@ import org.springframework.context.annotation.PropertySource;
 import lombok.Data;
 
 @Configuration
-@PropertySource("classpath:barouk.properties")
+@PropertySource(value = "classpath:barouk.properties", encoding = "UTF-8")
 @ConfigurationProperties(prefix = "app.speech")
 @Data
 public class BaroukSpeechesConfiguration {
