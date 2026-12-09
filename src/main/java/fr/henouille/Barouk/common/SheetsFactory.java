@@ -13,12 +13,10 @@ public class SheetsFactory {
     return findFirst(parts, defaultValue);
   }
 
-
   public static <T> String findFirstFromRange(Range range, List<T> list, String defaultValue) {
     final var parts = ListSlicer.sliceFromRange(range, list);
     return findFirst(parts, defaultValue);
   }
-
 
   public static <T> String findFirstFromRange(String range, List<T> list) {
     return findFirstFromRange(range, list, "");
