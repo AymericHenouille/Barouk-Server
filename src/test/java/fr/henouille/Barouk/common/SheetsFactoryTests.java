@@ -30,7 +30,6 @@ class SheetsFactoryTests {
     assertEquals("3", element);
   }
 
-
   @Test 
   void shouldReturnDefaultValueFromStringRange() {
     final var list = List.of(0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10);
@@ -58,14 +57,12 @@ class SheetsFactoryTests {
     assertEquals("wicket", element);
   }
 
-
   @Test 
   void shouldReturnFirstValueFromStringRangeWithDefaultDefaultValue() {
     final var list = List.of(0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10);
     final var element = SheetsFactory.findFirstFromRange("3-5", list);  
     assertEquals("3", element);
   }
-
 
   @Test 
   void shouldReturnDefaultValueFromStringRangeWithDefaultDefaultValue() {
@@ -83,7 +80,6 @@ class SheetsFactoryTests {
     final var element = SheetsFactory.findFirstFromRange(range, list);  
     assertEquals("3", element);
   }
-
 
   @Test 
   void shouldReturnDefaultValueFromRangeWithDefaultDefaultValue() {
