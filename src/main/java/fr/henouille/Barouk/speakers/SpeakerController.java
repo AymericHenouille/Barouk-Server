@@ -22,14 +22,19 @@ public class SpeakerController {
   private final SpeakerService speakerService;
   
   @GetMapping 
-  public ResponseEntity<List<Speaker>> getAllSpeakers(@RegisteredOAuth2AuthorizedClient("google") OAuth2AuthorizedClient client) throws GeneralSecurityException, IOException {
+  public ResponseEntity<List<Speaker>> getAllSpeakers(
+    @RegisteredOAuth2AuthorizedClient("google") OAuth2AuthorizedClient client
+  ) throws GeneralSecurityException, IOException {
     final var accessToken = client.getAccessToken().getTokenValue();
     final var speakers = speakerService.findAllSpeakers(accessToken);
     return ResponseEntity.ok(speakers);
   }
 
   @GetMapping("/{id}")
-  public ResponseEntity<Speaker> getSpeakerById(@RegisteredOAuth2AuthorizedClient("google") OAuth2AuthorizedClient client, @PathVariable String id) throws GeneralSecurityException, IOException {
+  public ResponseEntity<Speaker> getSpeakerById(
+    @RegisteredOAuth2AuthorizedClient("google") OAuth2AuthorizedClient client,
+    @PathVariable String id
+  ) throws GeneralSecurityException, IOException {
     final var accessToken = client.getAccessToken().getTokenValue();
     final var speaker = speakerService.findSpeakerById(accessToken, id);
     return ResponseEntity.of(speaker);

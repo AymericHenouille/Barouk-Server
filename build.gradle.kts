@@ -21,6 +21,7 @@ dependencies {
     implementation("org.springframework.boot:spring-boot-starter-web")
     implementation("org.springframework.boot:spring-boot-starter-security")
     implementation("org.springframework.boot:spring-boot-starter-oauth2-client")
+    implementation("org.springframework.boot:spring-boot-starter-oauth2-resource-server")
 
     implementation("com.google.apis:google-api-services-sheets:v4-rev20250106-2.0.0")
     implementation("com.google.auth:google-auth-library-oauth2-http:1.33.1")
