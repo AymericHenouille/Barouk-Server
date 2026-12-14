@@ -59,7 +59,7 @@ public class AuthorizationCodeService {
     final var now = Instant.now();
     
     if (authorization == null || !authorization.getExpiredAt().isAfter(now))
-      throw new IllegalArgumentException("Invalid grant");
+      throw new IllegalArgumentException("Token expired");
 
 
     final var challenge = generateChallenge(verifier);

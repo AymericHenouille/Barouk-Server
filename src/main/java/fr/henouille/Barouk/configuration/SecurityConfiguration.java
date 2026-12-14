@@ -19,7 +19,7 @@ public class SecurityConfiguration {
   @Bean
   @Order(1)
   public SecurityFilterChain apiSecurityFilterChain(HttpSecurity http) throws Exception {
-    return http.securityMatcher("/speakers/**", "/speeches/**", "/auth/me")
+    return http.securityMatcher("/speakers/**", "/speeches/**")
       .authorizeHttpRequests(request -> request.anyRequest().authenticated())
       .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
       .csrf(AbstractHttpConfigurer::disable)
@@ -30,7 +30,7 @@ public class SecurityConfiguration {
   @Bean
   public SecurityFilterChain oauth2SecurityFilterChain(HttpSecurity http, CliAuthenticationSuccessHandler successHandler) throws Exception {
     return http.authorizeHttpRequests(request -> request
-        .requestMatchers("/auth/cli/start").permitAll()
+        .requestMatchers("/auth/cli/start", "/error").permitAll()
         .anyRequest().authenticated())
       .oauth2Login(oauth2 -> oauth2.successHandler(successHandler))
       .build();
