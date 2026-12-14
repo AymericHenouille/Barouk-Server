@@ -5,13 +5,13 @@ import java.io.IOException;
 import java.security.GeneralSecurityException;
 
 import org.springframework.http.ResponseEntity;
-import org.springframework.security.oauth2.client.OAuth2AuthorizedClient;
-import org.springframework.security.oauth2.client.annotation.RegisteredOAuth2AuthorizedClient;
+import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import fr.henouille.barouk.security.GoogleOAuth2Service;
 import lombok.RequiredArgsConstructor;
 
 @RestController 
@@ -19,23 +19,21 @@ import lombok.RequiredArgsConstructor;
 @RequiredArgsConstructor 
 public class SpeakerController {
 
+  private final GoogleOAuth2Service googleOAuth2Service;
   private final SpeakerService speakerService;
   
   @GetMapping 
-  public ResponseEntity<List<Speaker>> getAllSpeakers(
-    @RegisteredOAuth2AuthorizedClient("google") OAuth2AuthorizedClient client
-  ) throws GeneralSecurityException, IOException {
-    final var accessToken = client.getAccessToken().getTokenValue();
+  public ResponseEntity<List<Speaker>> getAllSpeakers(Authentication authentication) throws GeneralSecurityException, IOException {
+    final var principalName = authentication.getName();
+    final var accessToken = googleOAuth2Service.getAccessToken(principalName);
     final var speakers = speakerService.findAllSpeakers(accessToken);
     return ResponseEntity.ok(speakers);
   }
 
   @GetMapping("/{id}")
-  public ResponseEntity<Speaker> getSpeakerById(
-    @RegisteredOAuth2AuthorizedClient("google") OAuth2AuthorizedClient client,
-    @PathVariable String id
-  ) throws GeneralSecurityException, IOException {
-    final var accessToken = client.getAccessToken().getTokenValue();
+  public ResponseEntity<Speaker> getSpeakerById(Authentication authentication, @PathVariable String id) throws GeneralSecurityException, IOException {
+    final var principalName = authentication.getName();
+    final var accessToken = googleOAuth2Service.getAccessToken(principalName);
     final var speaker = speakerService.findSpeakerById(accessToken, id);
     return ResponseEntity.of(speaker);
   }

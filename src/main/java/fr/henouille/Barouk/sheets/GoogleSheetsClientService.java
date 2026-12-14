@@ -16,8 +16,14 @@ import java.security.GeneralSecurityException;
 @Service
 public class GoogleSheetsClientService {
 
-  @Value("${spring.application.name:Barouk}")
-  private String appName;
+  private final String appName;
+
+  public GoogleSheetsClientService(
+    @Value("${spring.application.name:Barouk}")
+    String appName
+  ) {
+    this.appName = appName;
+  }
 
   public Sheets createSheetsClient(String accessToken) throws GeneralSecurityException, IOException {
     final var transport = GoogleNetHttpTransport.newTrustedTransport();
