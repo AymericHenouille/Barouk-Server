@@ -3,6 +3,7 @@ package fr.henouille.barouk.configuration;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.core.annotation.Order;
+import org.springframework.http.HttpMethod;
 import org.springframework.security.config.Customizer;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
@@ -19,8 +20,10 @@ public class SecurityConfiguration {
   @Bean
   @Order(1)
   public SecurityFilterChain apiSecurityFilterChain(HttpSecurity http) throws Exception {
-    return http.securityMatcher("/speakers/**", "/speeches/**")
-      .authorizeHttpRequests(request -> request.anyRequest().authenticated())
+    return http.securityMatcher("/speakers/**", "/speeches/**", "/auth/cli/token")
+      .authorizeHttpRequests(request -> request
+        .requestMatchers(HttpMethod.POST, "/auth/cli/token").permitAll()
+        .anyRequest().authenticated())
       .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
       .csrf(AbstractHttpConfigurer::disable)
       .oauth2ResourceServer(server -> server.jwt(Customizer.withDefaults()))

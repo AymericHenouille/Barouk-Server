@@ -9,6 +9,7 @@ import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import fr.henouille.barouk.security.GoogleOAuth2Service;
@@ -23,10 +24,15 @@ public class SpeakerController {
   private final SpeakerService speakerService;
   
   @GetMapping 
-  public ResponseEntity<List<Speaker>> getAllSpeakers(Authentication authentication) throws GeneralSecurityException, IOException {
+  public ResponseEntity<List<Speaker>> getAllSpeakers(
+    Authentication authentication, 
+    @RequestParam(required = false) String search,
+    @RequestParam(required = false) String congregation
+  ) throws GeneralSecurityException, IOException {
     final var principalName = authentication.getName();
     final var accessToken = googleOAuth2Service.getAccessToken(principalName);
-    final var speakers = speakerService.findAllSpeakers(accessToken);
+    final var filter = SpeakerFilter.createFilter(search, congregation);
+    final var speakers = speakerService.findSpeakersByFilter(accessToken, filter);
     return ResponseEntity.ok(speakers);
   }
 

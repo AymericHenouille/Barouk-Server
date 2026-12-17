@@ -4,7 +4,6 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
-import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.server.ResponseStatusException;
 
@@ -55,8 +54,7 @@ public class CliAuthController {
   }
 
   @PostMapping("/token")
-  @ResponseBody 
-  public ResponseEntity<TokenResponse> token(@RequestParam String code, @RequestParam("code_verifier") String codeVerifier) {
+  public ResponseEntity<TokenResponse> token(@RequestParam("code") String code, @RequestParam("code_verifier") String codeVerifier) {
     try {
       final var principalName = authorizationCodeService.consumeCode(code, codeVerifier);
       final var token = jwtService.generateToken(principalName);

@@ -10,10 +10,12 @@ import fr.henouille.barouk.speakers.Speaker;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 
 import java.io.IOException;
 import java.security.GeneralSecurityException;
 import java.util.List;
+import java.util.stream.Collectors;
 
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.Authentication;
@@ -27,10 +29,14 @@ public class SpeechController {
   private final SpeechService speechService;
 
   @GetMapping
-  public ResponseEntity<List<Speech>> getSpeeches(Authentication authentication) throws GeneralSecurityException, IOException {
+  public ResponseEntity<List<Speech>> getSpeeches(
+    Authentication authentication,
+    @RequestParam(required = false) String search
+  ) throws GeneralSecurityException, IOException {
     final var principalName = authentication.getName();
     final var accessToken = googleOAuth2Service.getAccessToken(principalName);
-    final var speeches = speechService.getAllSpeeches(accessToken);
+    final var filter = SpeechFilter.createSpeechFilter(search);
+    final var speeches = speechService.getAllSpeeches(accessToken).collect(Collectors.toList());
     return ResponseEntity.ok(speeches);
   }
 
